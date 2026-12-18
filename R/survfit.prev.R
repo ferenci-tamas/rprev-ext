@@ -5,7 +5,9 @@
 #'
 #' @param formula A \code{prevalence} object.
 #' @param newdata A list or dataframe with the covariate values to calculate
-#'   survival probabilities for. Defaults to using the mean values from the the
+#'   survival probabilities for. Categorical covariates can be supplied as
+#'   factors or character vectors; their values are matched by name to the
+#'   levels in the original dataset. Defaults to using the mean values from the
 #'   original dataset that the model was fit to.
 #' @param ... Other arguments to \code{survfit}.
 #' @return An S3 object of class \code{survfit.prev} with the following
@@ -21,15 +23,24 @@ survfit.prevalence <- function(formula, newdata=NULL, ...) {
     if (is.null(newdata)) {
         newdata <- formula$means
     } else {
+        newdata <- as.data.frame(newdata, stringsAsFactors=FALSE, check.names=FALSE)
+
         # Check names have same names as those in original data
         if (!all(sort(names(newdata)) == sort(names(formula$means))))
             stop("Error: Please provide a list with the same column names as in the original dataset.")
 
-        # Set levels of newdata to the levels in the original data (which have been previously saved in 'means')
+        # Match categorical values by name to the levels in the original data
+        # (which have been previously saved in 'means')
         orig_levels <- lapply(formula$means, levels)
         cat_vars <- orig_levels[!sapply(orig_levels, is.null)]
         for (var in names(cat_vars)) {
-            levels(newdata[[var]]) <- cat_vars[[var]]
+            values <- as.character(newdata[[var]])
+            unknown <- setdiff(values[!is.na(values)], cat_vars[[var]])
+            if (length(unknown) > 0)
+                stop("Error: Unknown value(s) of '", var, "' in newdata: ",
+                     paste(unknown, collapse=", "), ". Expected one of: ",
+                     paste(cat_vars[[var]], collapse=", "), ".")
+            newdata[[var]] <- factor(values, levels=cat_vars[[var]])
         }
 
     }
