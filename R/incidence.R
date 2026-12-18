@@ -39,7 +39,7 @@
 #' @param proportion The denominator of the incidence rate.
 #' @param level The desired confidence interval width.
 #' @param precision The number of decimal places required.
-#' @return An S3 object of class \code{incidence} with the following attributes:
+#' @return An S3 object of class \code{incdiag} with the following attributes:
 #'   \item{yearly_incidence}{Vector of absolute incidence values for each included
 #'   year of the registry}
 #'   \item{ordered_diagnoses}{Vector of times (days) between diagnosis date and
@@ -171,7 +171,7 @@ mean_incidence_rate <- function(raw_inc, population_size=NULL, precision = 2, le
 #' is shown as a solid blue line, with the confidence interval shown in dashed
 #' blue lines. The smooth fitted to the cumulative incidence data is shown in
 #' green.
-#' @param x An \code{incidence} object.
+#' @param x An \code{incdiag} object, as returned by \code{\link{test_homogeneity}}.
 #' @param level The desired confidence interval width.
 #' @param ... Arguments passed to \code{plot}.
 #' @return An object of class \code{ggplot}.

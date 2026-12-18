@@ -7,7 +7,7 @@
 \method{plot}{incdiag}(x, level = 0.95, ...)
 }
 \arguments{
-\item{x}{An \code{incidence} object.}
+\item{x}{An \code{incdiag} object, as returned by \code{\link{test_homogeneity}}.}
 
 \item{level}{The desired confidence interval width.}
 
