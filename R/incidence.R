@@ -202,14 +202,16 @@ plot.incdiag <- function(x, level=0.95, ...){
                             lower=day_mean_rate-CI_lim, col='b')
     ci_diff <- 0.5 * (mean_rate$upper - mean_rate$lower)
 
+    # Columns referenced in aes(); bound here to avoid R CMD check notes
+    day <- inc <- rate <- upper <- lower <- col <- NULL
     p <- ggplot2::ggplot() +
-            ggplot2::geom_point(data=inc_rate, ggplot2::aes_string(x='day', y='inc', colour='col')) +
-            ggplot2::geom_line(data=inc_rate, ggplot2::aes_string(x='day', y='inc', colour='col'), size=1) +
-            ggplot2::geom_line(data=smooth_rate, ggplot2::aes_string(x='day', y='rate', colour='col'),  size=1) +
-            ggplot2::geom_hline(data=mean_rate, ggplot2::aes_string(yintercept='mean', colour='col')) +
-            ggplot2::geom_hline(data=mean_rate, ggplot2::aes_string(yintercept='upper', colour='col'),
+            ggplot2::geom_point(data=inc_rate, ggplot2::aes(x=day, y=inc, colour=col)) +
+            ggplot2::geom_line(data=inc_rate, ggplot2::aes(x=day, y=inc, colour=col), linewidth=1) +
+            ggplot2::geom_line(data=smooth_rate, ggplot2::aes(x=day, y=rate, colour=col), linewidth=1) +
+            ggplot2::geom_hline(data=mean_rate, ggplot2::aes(yintercept=mean, colour=col)) +
+            ggplot2::geom_hline(data=mean_rate, ggplot2::aes(yintercept=upper, colour=col),
                                 linetype='dashed') +
-            ggplot2::geom_hline(data=mean_rate, ggplot2::aes_string(yintercept='lower', colour='col'),
+            ggplot2::geom_hline(data=mean_rate, ggplot2::aes(yintercept=lower, colour=col),
                                 linetype='dashed') +
             ggplot2::labs(x='Year', y='Daily incidence rate') +
             ggplot2::theme_bw() +
