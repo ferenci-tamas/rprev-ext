@@ -40,4 +40,4 @@ Suggests:
 URL: https://github.com/lrado1/rprev-ext
 BugReports: https://github.com/lrado1/rprev-ext/issues
 VignetteBuilder: knitr
-Config/roxygen2/version: 8.1.1
+Config/roxygen2/version: 8.1.2
