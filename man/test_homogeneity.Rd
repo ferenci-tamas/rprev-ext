@@ -87,8 +87,6 @@ for your registry.
 \examples{
 data(prevsim)
 
-\dontrun{
 test_homogeneity(prevsim$entrydate)
-}
 
 }

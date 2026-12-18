@@ -57,9 +57,7 @@
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
 #' test_homogeneity(prevsim$entrydate)
-#' }
 #'
 #' @export
 test_homogeneity <- function(entry, year_start='01-01',
@@ -178,12 +176,10 @@ mean_incidence_rate <- function(raw_inc, population_size=NULL, precision = 2, le
 #' @examples
 #' data(prevsim)
 #'
-#' \dontrun{
 #' inc <- test_homogeneity(prevsim$entrydate, population_size=1e6,
-#'                         start = "2004-01-30", num_reg_years = 9)
+#'                         truncate_end=TRUE)
 #'
 #' plot(inc)
-#' }
 #'
 #' @export
 plot.incdiag <- function(x, level=0.95, ...){
